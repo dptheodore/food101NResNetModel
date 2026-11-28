@@ -1,0 +1,48 @@
+{
+	"folders":
+	[
+		{
+			"path": ".",
+			"folder_exclude_patterns": [".venv", "__pycache__"],
+			"index_exclude_patterns": ["ingest/archive/*", "ingest/processed_archive/*"]
+		}
+	],
+	"settings":
+	{
+		"rulers": [90],
+		"python_interpreter": "$project_path/.venv/bin/python",
+		"SublimeLinter.linters.pylint.executable": "$project_path/.venv/bin/pylint",
+		"SublimeLinter.linters.pylint.working_dir": "$project_path",
+		"LSP":
+		{
+			"LSP-pyright":
+			{
+				"settings":
+				{
+					"python.pythonPath": "$project_path/.venv/bin/python",
+					"venvPath": "$project_path",
+					"venv": ".venv"
+				}
+			}
+		}
+	},
+	"build_systems":
+	[
+		{
+			"name": "Python (venv)",
+			"cmd": ["$project_path/.venv/bin/python", "-u", "$file"],
+			"working_dir": "$file_path",
+			"selector": "source.python",
+			"file_regex": "^\\s*File \"(...*?)\", line ([0-9]*)",
+			"variants":
+			[
+				{
+					"name": "Pylint project",
+					"cmd": ["$project_path/.venv/bin/pylint", "--output-format=parseable", "$project_path"],
+					"working_dir": "$project_path",
+					"file_regex": "^(.+?):(\\d+): "
+				}
+			]
+		}
+	]
+}

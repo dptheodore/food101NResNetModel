@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "food101n-resnet"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["pandas", "pyarrow", "pandera", "pillow", "imagehash", "numpy"]
+
+[tool.setuptools]
+# Only the code; the image archives under ingest/ are never packaged
+packages = ["ingest", "clean"]
+
+[tool.pylint.main]
+# Never lint the raw dataset or the virtualenv
+ignore = [".venv", "archive", "processed_archive", "data"]
+recursive = true
+py-version = "3.12"
+
+[tool.pylint.format]
+max-line-length = 90
+
+[tool.pylint."messages control"]
+disable = ["invalid-name"]  # file/list names like food101NIngest / Food101N are intentional

@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Food101N Archive
+ingest/archive/
+ingest/processed_archive
+
+# Saved Parquet from Cleaning
+/data
+
+# Filter out Sublime Text Workspace files for security reasons
+*.sublime-workspace
